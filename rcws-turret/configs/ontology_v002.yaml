@@ -1,0 +1,78 @@
+# RCWS Labeling Ontology v002
+# Locked class definitions + edge-case rules. See labeling_guide.md for examples.
+
+version: "002"
+locked_at: "2026-04-19"
+owner: "emre"
+
+classes:
+  - id: 0
+    name: drone
+    description: >
+      Any rotary- or fixed-wing UAV. Includes quadcopters, hexacopters,
+      octocopters, and small fixed-wing UAVs. Does NOT include commercial
+      airplanes, general aviation, or helicopters.
+    subtypes:
+      - multirotor          # quadcopter/hexacopter, most common threat
+      - fixed_wing_uav      # wing-type drones
+      - small_drone         # mini/micro, <250g class
+    min_bbox_px: 8          # skip smaller than this
+    notes:
+      - Label motion-blurred props as drone — blurred props are realistic.
+      - Swarm: each drone gets its own box.
+
+  - id: 1
+    name: bird
+    description: >
+      Any flying bird, regardless of species or size. This is the critical
+      FP source — label aggressively, zoom in on ambiguous cases.
+    min_bbox_px: 8
+    notes:
+      - Bird carrying an object can look like a drone — always zoom in.
+      - Flocks: label each bird separately when resolvable; if indistinguishable,
+        use one box and tag `crowd=true` in metadata.
+
+  - id: 2
+    name: airplane
+    description: Manned fixed-wing aircraft (commercial or general aviation).
+    subtypes:
+      - commercial          # large, high altitude — low RCWS threat
+      - general_aviation    # small prop planes
+    min_bbox_px: 12
+
+  - id: 3
+    name: helicopter
+    description: Manned rotary-wing aircraft.
+    min_bbox_px: 12
+    notes:
+      - Critical class gap as of v2 — bootstrap from CC sources (YouTube, Flickr).
+
+  # Enable in v3 once you have ≥500 labels.
+  - id: 4
+    name: background_confuser
+    enabled: false
+    description: >
+      Non-target objects the model commonly confuses with targets. Training
+      these as a class sharply reduces FP rate on sky-background frames.
+    subtypes:
+      - kite
+      - balloon
+      - cloud_artifact
+      - antenna_tower
+      - lens_flare
+    min_bbox_px: 8
+
+edge_case_rules:
+  small_object:
+    threshold_px: 8
+    rule: "Label if identifiable; else skip. Do not guess."
+  partial_occlusion:
+    threshold_visible_pct: 30
+    rule: "Label only if >30% visible and identifiable."
+  overlapping_same_class:
+    max_iou_for_separate_boxes: 0.80
+    rule: "IoU >0.80 same-class → auto-merge in QA."
+  ground_level_objects:
+    rule: "EXCLUDE — RCWS monitors airspace only."
+  motion_blur:
+    rule: "Label if identifiable class/shape despite blur."

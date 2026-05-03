@@ -1,0 +1,9 @@
+{
+  "input_count": 16904,
+  "kept_count": 6756,
+  "duplicate_count": 10148,
+  "duplicate_rate": 0.6003,
+  "phash_hamming": 4,
+  "clip_used": false,
+  "clip_sim": null
+}

@@ -1,0 +1,44 @@
+# Split policy — enforced by scripts/generate_split.py.
+# Goal: eliminate leakage from video-extracted frames.
+
+version: "002"
+
+ratios:
+  train: 0.70
+  val:   0.15
+  test:  0.15
+
+# Split hierarchy — each level groups frames that MUST land in the same split.
+hierarchy:
+  - level: source_dataset
+    description: Stratify first by source (e.g. maciullo, turret_captures).
+  - level: video_id
+    description: All frames from one video → same split.
+  - level: dedup_cluster_id
+    description: All near-duplicates (§5) → same split.
+  - level: stratify_by_class
+    description: Ensure each split has ≥ min_class_count per class.
+
+min_class_count_per_split:
+  drone: 100
+  bird: 20        # realistic given current scarcity — raise after bootstrap
+  airplane: 50
+  helicopter: 10  # raise to 100 once helicopter data lands
+
+# Held-out test slices — tagged inside test set. Promotion gates check these.
+test_slices:
+  - name: slice_ground_to_air
+    selector: "source_dataset == 'turret_captures'"
+    purpose: "Deployment domain"
+  - name: slice_bird
+    selector: "contains_class(bird)"
+    purpose: "Critical FP measurement"
+  - name: slice_hard_neg
+    selector: "contains_no_targets() and tier_T1_T3"
+    purpose: "Background FP rate"
+  - name: slice_small_object
+    selector: "any_bbox_longest_side < 32"
+    purpose: "Detection at range"
+  - name: slice_adverse
+    selector: "tag in [night, dusk, rain, haze]"
+    purpose: "Operational conditions"

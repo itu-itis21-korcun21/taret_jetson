@@ -1,0 +1,21 @@
+# Risk Register
+
+Top risks for v0.1, ordered by current severity. Re-score weekly until v0.2.
+
+| ID  | Risk                                                                                  | Likelihood | Impact | Owner       | Mitigation                                                                                                                       | Status   |
+|-----|---------------------------------------------------------------------------------------|------------|--------|-------------|----------------------------------------------------------------------------------------------------------------------------------|----------|
+| R01 | Bird FPs misclassified as drone in deployment                                         | High       | High   | `<lead>`    | Mine ≥5K bird-confuser frames; gate 3 `slice_bird`; ontology rule "label aggressively, zoom on ambiguous"                        | open     |
+| R02 | Legacy dataset licenses unverified → legal exposure                                   | Med        | High   | `<data-eng>`| Run `audit_provenance.py --strict`; complete `approved_sources.yaml.current_sources` with `tier` + `audit_status: verified`      | open     |
+| R03 | Train/val leakage from near-duplicate frames inflating mAP                            | High       | Med    | `<lead>`    | `dedup_pipeline.py` before split; `generate_split.py` groups by `video_id`/`cluster_id`                                          | mitigated|
+| R04 | Helicopter class empty → silent miss in production                                    | Med        | Med    | `<ml-eng>`  | Bootstrap from CC sources to ≥200; gate 2 activates when `n_labels ≥ 200`                                                        | open     |
+| R05 | Domain mismatch (top-down train vs ground-to-air deploy)                              | High       | High   | `<lead>`    | Collect `data/raw/turret_captures/`; gate 3 `slice_ground_to_air`                                                                | open     |
+| R06 | Jetson INT8 calibration drift vs PyTorch baseline                                     | Med        | High   | `<jetson>`  | Hold calibration set; spot-check parity on 50 frames; documented in `JETSON_DEPLOYMENT_READINESS.md`                             | planned  |
+| R07 | `CONF_THRS=0.28` re-introduced by accident (recall-first regression)                  | Low        | High   | `<lead>`    | Notebook step 9 calibrates per model; PR template requires citing affected gate                                                  | mitigated|
+| R08 | Operational gate (gate 4) skipped under deadline pressure                             | Med        | High   | `<lead>`    | Promotion is **blocked** without signed checklist; no override path in repo                                                      | mitigated|
+| R09 | Pipeline scripts have no unit tests                                                   | Med        | Med    | `<eng-2>`   | Add minimal pytest suite in v0.2; manifest schema validation in audit                                                            | open     |
+| R10 | Detection output misused outside the documented scope                                 | Low        | High   | `<lead>`    | Explicit scope boundary in `README_final.md` and `TEAM_HANDOFF.md`; no engagement artifacts in this repo                         | mitigated|
+| R11 | Twitter/X or Telegram data sneaks in via a new contributor                            | Low        | High   | `<data-eng>`| `audit_provenance.py --strict` rejects non-T1–T3; PR review checklist                                                            | mitigated|
+| R12 | Inflated 0.877 baseline cited as production metric to outsiders                       | Med        | Med    | `<lead>`    | `RELEASE_NOTES_v0.1.md` flags inflation; first clean run produces re-baseline                                                    | mitigated|
+| R13 | `data/raw/` modified in place (append-only contract violated)                         | Low        | High   | `<data-eng>`| Filesystem permissions in shared env; reviewer enforcement; consider DVC in v0.3                                                  | open     |
+
+**Severity scoring:** Likelihood × Impact (Low/Med/High). "mitigated" means a control exists; the risk is not eliminated. Re-evaluate after each release.

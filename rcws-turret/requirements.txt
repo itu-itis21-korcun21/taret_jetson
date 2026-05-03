@@ -1,0 +1,24 @@
+# Core training + inference
+ultralytics>=8.3.0      # YOLO26s
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Image + video processing
+# Pin opencv<4.10 because 4.10+ requires NumPy 2.x, and PyTorch 2.2.x wheels
+# are still compiled against NumPy 1.x — mixing causes import-time crashes.
+opencv-python-headless>=4.8.0,<4.10
+Pillow>=10.0.0
+scikit-image>=0.22.0    # SSIM in extract_frames
+imagehash>=4.3.1        # pHash in dedup_pipeline
+
+# Config + data
+pyyaml>=6.0
+# Pin numpy<2 until PyTorch wheels ship NumPy 2 support. Revisit when upgrading torch.
+numpy>=1.24.0,<2
+
+# YouTube CC downloader
+yt-dlp>=2024.01.0
+
+# Optional — CLIP-based semantic dedup (§5 stage 2)
+# transformers>=4.35.0
+# faiss-cpu>=1.7.4        # or faiss-gpu on CUDA

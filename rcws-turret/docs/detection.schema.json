@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://albatron.local/rcws-turret/detection.schema.json",
+  "title": "rcws-turret detection record",
+  "description": "Per-frame detection output emitted by scripts/detect_inference.py.",
+  "type": "object",
+  "required": [
+    "schema_version", "frame_path", "frame_index", "frame_shape",
+    "model", "model_sha256", "imgsz", "conf_thres", "iou_thres",
+    "ts_ms", "detections"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "frame_path": { "type": "string", "minLength": 1 },
+    "frame_index": { "type": "integer", "minimum": 0 },
+    "frame_shape": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "minItems": 2, "maxItems": 2
+    },
+    "model": { "type": "string", "minLength": 1 },
+    "model_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "imgsz": { "type": "integer", "minimum": 32 },
+    "conf_thres": { "type": "number", "minimum": 0, "maximum": 1 },
+    "iou_thres":  { "type": "number", "minimum": 0, "maximum": 1 },
+    "ts_ms": { "type": "integer", "minimum": 0 },
+    "error":   { "type": "string" },
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["xyxy", "score", "cls", "cls_name"],
+        "additionalProperties": true,
+        "properties": {
+          "xyxy": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 4, "maxItems": 4
+          },
+          "score":    { "type": "number", "minimum": 0, "maximum": 1 },
+          "cls":      { "type": "integer", "minimum": 0 },
+          "cls_name": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+# Approved data source registry. Every batch entering data/raw/ must
+# cite a source defined here (or be rejected at audit time).
+
+tiers:
+  T1_owned:
+    description: "Own footage: turret camera, test flights, Albatron test drones."
+    use: [train, deploy]
+    license_requirement: full_ownership
+    examples:
+      - turret_webcam_recordings
+      - albatron_test_flights
+
+  T2_licensed:
+    description: "Commercial datasets, government data with written license."
+    use: [train, deploy]
+    license_requirement: written_license_on_file
+    examples:
+      - xView            # check commercial clause
+      - DOTA             # check commercial clause
+
+  T3_cc_licensed:
+    description: "CC-BY, CC-BY-SA, CC0, public domain. Verified per-item."
+    use: [train, deploy]
+    license_requirement: per_item_verified
+    examples:
+      - flickr_cc_birds
+      - wikimedia_commons
+      - nasa_public_domain
+      - pexels
+      - pixabay
+
+  T4_social_restricted:
+    description: "Social media. Platform-specific rules below. HIGH RISK."
+    use: [train_only_after_legal_review]
+    license_requirement: platform_specific
+    platforms:
+      youtube:
+        allowed: cc_licensed_only
+        collection: "yt-dlp with --match-filter 'license=Creative Commons'"
+      twitter_x:
+        allowed: false
+        reason: "ToS §4 prohibits scraping for ML since 2023."
+        exception: "Official API with commercial data license only."
+      telegram:
+        allowed: per_channel_written_permission
+        reason: "No blanket license; content ownership remains with poster."
+      flickr:
+        allowed: cc_filtered_only
+        collection: "Flickr API with license filter"
+      pexels_pixabay:
+        allowed: true
+        reason: "License covers commercial ML training."
+
+  T5_academic:
+    description: "Non-commercial research datasets — eval/benchmark only."
+    use: [eval_only]
+    license_requirement: academic
+    examples:
+      - VisioDECT        # IEEE DataPort — non-commercial only
+
+# Current training sources (audit status — fill in during Action #4).
+current_sources:
+  - name: maciullo
+    tier: null            # TODO verify license
+    audit_status: pending
+    notes: "56,821 images — 57% of dataset. Aerial-view drones."
+  - name: mendeley
+    tier: null
+    audit_status: pending
+  - name: kaggle
+    tier: null
+    audit_status: pending
+  - name: nabirds
+    tier: null
+    audit_status: pending
+    notes: "Merge correctness flagged in training notebook."
+  - name: tarlanahad
+    tier: null
+    audit_status: pending
+  - name: zenodo
+    tier: null
+    audit_status: pending
+  - name: coco
+    tier: T3_cc_licensed
+    audit_status: verified
+    notes: "Used for outdoor hard negatives."
+  - name: visdrone
+    tier: T5_academic
+    audit_status: verified
+    use: eval_only
+  - name: dut_anti_uav
+    tier: null            # TODO verify license on github.com/wangdongdut/DUT-Anti-UAV
+    audit_status: pending
+    notes: "~10,000 images. Added in v4 notebook."
+  - name: ga_fly
+    tier: null            # TODO verify license on github.com/ballballubsmart/YOLO-Drone
+    audit_status: pending
+    notes: "~10,800 ground-to-air frames. Directly relevant for RCWS deployment domain."
+  - name: halmstad_multi_sensor
+    tier: null            # TODO verify license on github.com/DroneDetectionThesis/Drone-detection-dataset
+    audit_status: pending
+    notes: "~3,000 frames from .mat files. Multi-sensor."

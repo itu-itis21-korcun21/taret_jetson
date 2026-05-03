@@ -1,0 +1,42 @@
+# Never commit data or weights — they live in Drive
+data/raw/**
+data/extracted/**
+data/dedup/kept/**
+data/labeled/annotations/**
+data/labeled/coco_annotations/**
+data/splits/*.txt
+data/splits/*.json
+
+models/production/*.pt
+models/production/*.onnx
+models/experiments/**/weights/
+models/experiments/**/*.pt
+models/experiments/**/*.onnx
+
+active_learning/unlabeled_pool/**
+active_learning/reviewed/**
+
+hard_negatives/fp_bank/**
+hard_negatives/bird_confusers/**
+hard_negatives/sky_confusers/**
+
+# But DO commit the manifest + report jsonl files — they are small and auditable
+!data/**/extraction_log.jsonl
+!data/**/dedup_report.json
+!data/**/kept_manifest.jsonl
+!data/**/split_metadata.json
+!data/**/stats_latest.json
+!models/production/promotion_log.jsonl
+!hard_negatives/mining_log.jsonl
+!active_learning/cycle_log.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

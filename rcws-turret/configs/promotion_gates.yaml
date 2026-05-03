@@ -1,0 +1,59 @@
+# Model promotion gates — enforced by scripts/check_promotion_gates.py.
+# A candidate model MUST pass every gate before it is promoted to production.
+
+version: "002"
+
+# Gate 1 — aggregate (must improve or maintain).
+aggregate:
+  mAP_50:
+    rule: ">= previous_model"
+    current_baseline: 0.877     # inflated — rebaseline after dedup
+  precision_at_conf_0.50:
+    rule: ">= 0.90"
+  recall_at_conf_0.50:
+    rule: ">= 0.70"
+
+# Gate 2 — per-class (no regressions).
+per_class:
+  drone:
+    ap_50:
+      rule: "no_regression_greater_than: 2"
+      current: 0.92
+  bird:
+    ap_50:
+      rule: "must_improve_each_version"
+      current: 0.15
+      target: 0.60
+  airplane:
+    ap_50:
+      rule: "no_regression_greater_than: 3"
+      current: 0.65
+  helicopter:
+    ap_50:
+      rule: "must_exceed: 0.40"
+      current: 0.00
+      activates_when: "n_labels >= 200"
+
+# Gate 3 — deployment-critical slice tests.
+slices:
+  slice_ground_to_air:
+    requirement: "mAP within 5 AP of aggregate"
+  slice_bird:
+    requirement: "FP rate < 0.10 of bird frames misclassified as drone"
+  slice_hard_neg:
+    requirement: "< 5 FPs per 1000 background frames at conf=0.50"
+  slice_small_object:
+    requirement: "recall > 0.50 for objects < 32px"
+
+# Gate 4 — operational (Emre runs this manually on turret).
+operational_checklist:
+  - "Locks target within 2 seconds of appearance"
+  - "Maintains lock during occlusion (freeze → predict → re-acquire)"
+  - "No FP locks on birds/clouds during a 30 min session"
+  - "Inference speed >= 30 FPS on Mac MPS (>= 60 FPS target on Jetson)"
+  - "ONNX export succeeds and passes spot-check"
+
+# Decision matrix — all four must be PASS for promotion.
+decision:
+  any_fail: "BLOCK — do not promote"
+  all_pass: "PROMOTE — update models/production/current symlink, log to promotion_log.jsonl"

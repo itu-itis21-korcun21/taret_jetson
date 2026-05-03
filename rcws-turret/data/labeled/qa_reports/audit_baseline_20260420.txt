@@ -1,0 +1,14 @@
+
+=== Provenance audit ===
+  Manifests checked: 12
+  Batches missing manifest: 2
+    - data/raw/social_media/approved
+    - data/raw/youtube_cc_birds
+  Errors: 7
+    data/raw/dut_anti_uav/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/ga_fly/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/halmstad/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/kaggle_birds_drone/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/maciullo/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/mendeley/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml
+    data/raw/tarlanahad/source_manifest.json: source_tier 'TODO_verify' not in approved_sources.yaml

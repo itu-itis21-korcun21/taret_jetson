@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""
+rcws — Unified CLI for the Albatron RCWS ML pipeline.
+
+One binary. Every action is a subcommand. Works offline, works from Colab.
+
+Common workflows:
+    rcws audit                                   # run provenance audit
+    rcws stats                                   # dataset stats
+    rcws status                                  # active-learning status
+    rcws ingest <dir> --session-id S --category drone
+    rcws import-labels <dir> --source-dataset turret_captures
+    rcws dedup <dir> --out-dir data/dedup/run01
+    rcws extract <video_or_dir> <out_dir> --category bird
+    rcws mine-hn  <dir> --pool bird_confusers
+    rcws priority <frames> <weights> --top-k 500
+    rcws split --manifest data/labeled/manifest.jsonl
+    rcws gates --metrics <m.json> --slices <s.json>
+    rcws manifest --dir data/raw/foo --batch-id X --tier T3_cc_licensed \\
+                  --license-type CC-BY-4.0 --verified-by emre
+    rcws download-cc --query "bird in flight" --out data/raw/youtube_cc_birds/s1 --category bird
+
+This just dispatches to scripts/*.py so every existing script stays independently
+runnable for Colab / CI.
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent
+SCRIPTS = REPO / "scripts"
+
+# subcommand → script filename + default args the CLI injects
+DISPATCH = {
+    "audit":          ("audit_provenance.py", []),
+    "stats":          ("dataset_stats.py", []),
+    "status":         ("active_loop.py", ["status"]),
+    "ingest":         ("active_loop.py", ["ingest"]),
+    "import-labels":  ("active_loop.py", ["import-labels"]),
+    "record-cycle":   ("active_loop.py", ["record-cycle"]),
+    "dedup":          ("dedup_pipeline.py", []),
+    "extract":        ("extract_frames.py", []),
+    "mine-hn":        ("mine_hard_negatives.py", []),
+    "priority":       ("compute_priority.py", []),
+    "split":          ("generate_split.py", []),
+    "gates":          ("check_promotion_gates.py", []),
+    "manifest":       ("make_source_manifest.py", []),
+    "download-cc":    ("download_cc_videos.py", []),
+}
+
+
+def print_help() -> int:
+    print(__doc__)
+    print("\nSubcommands:")
+    for name, (script, _) in DISPATCH.items():
+        print(f"  {name:16s} → scripts/{script}")
+    print("\nPass --help to any subcommand for its full argument list.")
+    return 0
+
+
+def main() -> int:
+    if len(sys.argv) < 2 or sys.argv[1] in {"-h", "--help", "help"}:
+        return print_help()
+
+    cmd = sys.argv[1]
+    rest = sys.argv[2:]
+
+    if cmd not in DISPATCH:
+        print(f"Unknown subcommand: {cmd}\n", file=sys.stderr)
+        return print_help()
+
+    script, prefix_args = DISPATCH[cmd]
+    script_path = SCRIPTS / script
+    if not script_path.exists():
+        print(f"Script missing: {script_path}", file=sys.stderr)
+        return 1
+
+    # Use the venv python if present, else system python
+    venv_python = REPO.parent / ".venv" / "bin" / "python"
+    python_bin = str(venv_python) if venv_python.exists() else sys.executable
+
+    env = os.environ.copy()
+    env.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+
+    return subprocess.call(
+        [python_bin, str(script_path), *prefix_args, *rest],
+        cwd=str(REPO),
+        env=env,
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

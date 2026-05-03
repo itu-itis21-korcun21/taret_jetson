@@ -1,0 +1,17 @@
+# YOLO data config — RCWS v2 pipeline
+# Paths are resolved relative to the repo root (rcws-turret/).
+
+path: ../data
+train: splits/train.txt
+val:   splits/val.txt
+test:  splits/test.txt
+
+# Keep 4 classes for v2 training. background_confuser (class 4) is optional —
+# enable once you have ≥500 confuser labels. See ontology_v002.yaml.
+nc: 4
+names:
+  0: drone
+  1: bird
+  2: airplane
+  3: helicopter
+  # 4: background_confuser   # uncomment when ready; also bump nc to 5

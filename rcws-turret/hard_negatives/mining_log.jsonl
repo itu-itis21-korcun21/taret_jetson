@@ -1,0 +1,1 @@
+{"timestamp": "2026-04-29T19:13:34.714185+00:00", "pool": "bird_confusers", "source_dir": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Birds", "weights": "models/production/yolo26s_drone_v3_BEST.pt", "conf_thres": 0.25, "images_scanned": 400, "hard_negatives_saved": 293, "total_fp_boxes": 317, "fps_by_class": {"0": 300, "1": 0, "2": 17, "3": 0}, "label_as_confuser": false}

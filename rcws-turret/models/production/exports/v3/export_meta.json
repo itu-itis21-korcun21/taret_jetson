@@ -1,0 +1,11 @@
+{
+  "exported_at": 1777488571,
+  "weights_path": "models/production/yolo26s_drone_v3_BEST.pt",
+  "weights_sha256": "7c96c31f75ac22704712d3100fc405202431c4f8d184c075a8c5fd96d0a04d35",
+  "onnx_path": "models/production/exports/v3/yolo26s_drone_v3_BEST.onnx",
+  "onnx_sha256": "2a39f6c71437a3b83fe62d77505394bd4376246a2bf8fc492dc4ecc4aa2687dd",
+  "imgsz": 640,
+  "opset": 17,
+  "conf": 0.25,
+  "iou": 0.45
+}

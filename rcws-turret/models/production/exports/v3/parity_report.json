@@ -1,0 +1,443 @@
+{
+  "checked": 30,
+  "skipped": 0,
+  "matched_total": 31,
+  "pt_only_total": 0,
+  "onnx_only_total": 3,
+  "max_iou_below_match": 0.0,
+  "max_score_delta": 0.28045210242271423,
+  "per_image": [
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/1.JPEG",
+      "matched": [
+        {
+          "iou": 0.9717941696961736,
+          "score_delta": 0.006415903568267822,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/10.JPEG",
+      "matched": [
+        {
+          "iou": 0.9959256174807719,
+          "score_delta": 0.0018078088760375977,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/100.JPEG",
+      "matched": [
+        {
+          "iou": 0.9846162705083338,
+          "score_delta": 0.0009364485740661621,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/101.JPEG",
+      "matched": [
+        {
+          "iou": 0.9947767621596119,
+          "score_delta": 0.004185497760772705,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/102.JPEG",
+      "matched": [
+        {
+          "iou": 0.9837363671020884,
+          "score_delta": 0.0035549402236938477,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/103.JPEG",
+      "matched": [
+        {
+          "iou": 0.9885362409613364,
+          "score_delta": 0.0032197237014770508,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/104.JPEG",
+      "matched": [
+        {
+          "iou": 0.9911110725849555,
+          "score_delta": 0.0006278157234191895,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/105.JPEG",
+      "matched": [
+        {
+          "iou": 0.9862915008347656,
+          "score_delta": 0.005074858665466309,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/106.JPEG",
+      "matched": [
+        {
+          "iou": 0.9895200657043485,
+          "score_delta": 0.09690248966217041,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/107.JPEG",
+      "matched": [
+        {
+          "iou": 0.972872893245329,
+          "score_delta": 0.0013196468353271484,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/108.JPEG",
+      "matched": [
+        {
+          "iou": 0.9711762187300927,
+          "score_delta": 0.07387843728065491,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 1,
+      "pt_count": 1,
+      "onnx_count": 2
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/109.JPEG",
+      "matched": [
+        {
+          "iou": 0.9920916507787528,
+          "score_delta": 8.970499038696289e-05,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/11.JPEG",
+      "matched": [
+        {
+          "iou": 0.9892720963915594,
+          "score_delta": 0.07126474380493164,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/110.JPEG",
+      "matched": [
+        {
+          "iou": 0.9863583726435675,
+          "score_delta": 0.030980229377746582,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/111.JPEG",
+      "matched": [
+        {
+          "iou": 0.9936807149838321,
+          "score_delta": 0.005036115646362305,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/112.JPEG",
+      "matched": [
+        {
+          "iou": 0.9923836515662138,
+          "score_delta": 0.2032393217086792,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 1,
+      "pt_count": 1,
+      "onnx_count": 2
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/114.JPEG",
+      "matched": [
+        {
+          "iou": 0.9944512860859238,
+          "score_delta": 0.0020971298217773438,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/115.JPEG",
+      "matched": [
+        {
+          "iou": 0.9951770190761206,
+          "score_delta": 0.0010535120964050293,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/116.JPEG",
+      "matched": [
+        {
+          "iou": 0.9622523414216976,
+          "score_delta": 0.28045210242271423,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 1,
+      "pt_count": 1,
+      "onnx_count": 2
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/117.JPEG",
+      "matched": [
+        {
+          "iou": 0.9919187349569253,
+          "score_delta": 0.0010770559310913086,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/118.JPEG",
+      "matched": [
+        {
+          "iou": 0.9773824885265987,
+          "score_delta": 0.0014342665672302246,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/119.JPEG",
+      "matched": [
+        {
+          "iou": 0.9893245448196463,
+          "score_delta": 0.004974067211151123,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/120.JPEG",
+      "matched": [
+        {
+          "iou": 0.9775598040455346,
+          "score_delta": 0.009707331657409668,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/123.JPEG",
+      "matched": [
+        {
+          "iou": 0.98836564630305,
+          "score_delta": 0.0009825825691223145,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/124.JPEG",
+      "matched": [
+        {
+          "iou": 0.9883732439113212,
+          "score_delta": 0.004036247730255127,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/125.JPEG",
+      "matched": [
+        {
+          "iou": 0.9911536692347991,
+          "score_delta": 0.0005002021789550781,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/126.JPEG",
+      "matched": [
+        {
+          "iou": 0.9688571117499922,
+          "score_delta": 0.012374341487884521,
+          "cls": 0
+        },
+        {
+          "iou": 0.9847179565379364,
+          "score_delta": 0.06840425729751587,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 2,
+      "onnx_count": 2
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/127.JPEG",
+      "matched": [
+        {
+          "iou": 0.9923892508013072,
+          "score_delta": 0.0025160908699035645,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/128.JPEG",
+      "matched": [
+        {
+          "iou": 0.9948347680036883,
+          "score_delta": 0.0008180737495422363,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    },
+    {
+      "image": "data/raw/_drive_sync/birds_vs_drone/BirdVsDrone/Drones/130.JPEG",
+      "matched": [
+        {
+          "iou": 0.9791677152070837,
+          "score_delta": 0.003475666046142578,
+          "cls": 0
+        }
+      ],
+      "pt_only": 0,
+      "onnx_only": 0,
+      "pt_count": 1,
+      "onnx_count": 1
+    }
+  ],
+  "notes": [],
+  "verdict": {
+    "verdict": "REVIEW",
+    "rule": "matched/(matched+pt_only+onnx_only) >= 0.95 and max_score_delta <= 0.05",
+    "match_rate": 0.9118,
+    "max_score_delta": 0.2805
+  }
+}

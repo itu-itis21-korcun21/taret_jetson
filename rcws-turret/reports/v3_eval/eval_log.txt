@@ -1,0 +1,12 @@
+Eval @ IoU=0.5 conf=0.25
+Images: 200  (labels missing: 0)
+mAP@0.5: 0.0984
+macro P/R/F1: 0.175 / 0.029 / 0.049
+  drone          AP=0.098  P=0.700  R=0.114  F1=0.196  (n_gt=184)
+  bird           AP=nan  P=0.000  R=0.000  F1=0.000  (n_gt=19)
+  airplane       AP=nan  P=0.000  R=0.000  F1=0.000  (n_gt=0)
+  helicopter     AP=nan  P=0.000  R=0.000  F1=0.000  (n_gt=0)
+
+Slices:
+  small_object       n=    1  mAP=nan  P/R/F1=0.00/0.00/0.00
+  bird_present       n=   19  mAP=0.000  P/R/F1=0.00/0.00/0.00

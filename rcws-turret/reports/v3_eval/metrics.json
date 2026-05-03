@@ -1,0 +1,80 @@
+{
+  "aggregate": {
+    "mAP_50": 0.09842575536333326,
+    "macro_precision": 0.175,
+    "macro_recall": 0.028532608695652172,
+    "macro_f1": 0.04906542056074767,
+    "iou_thr": 0.5,
+    "conf_thr": 0.25,
+    "n_images": 200
+  },
+  "per_class": {
+    "drone": {
+      "ap_at_50": 0.09842575536333326,
+      "n_gt": 184,
+      "n_pred_at_conf": 30,
+      "tp": 21,
+      "fp": 9,
+      "fn": 163,
+      "precision": 0.7,
+      "recall": 0.11413043478260869,
+      "f1": 0.19626168224299068
+    },
+    "bird": {
+      "ap_at_50": NaN,
+      "n_gt": 19,
+      "n_pred_at_conf": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 19,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "airplane": {
+      "ap_at_50": NaN,
+      "n_gt": 0,
+      "n_pred_at_conf": 3,
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "helicopter": {
+      "ap_at_50": NaN,
+      "n_gt": 0,
+      "n_pred_at_conf": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "slices": {
+    "small_object": {
+      "n_images": 1,
+      "mAP_50": NaN,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0
+    },
+    "bird_present": {
+      "n_images": 19,
+      "mAP_50": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0
+    }
+  },
+  "labels_missing_for_n_images": 0,
+  "classes": [
+    "drone",
+    "bird",
+    "airplane",
+    "helicopter"
+  ]
+}

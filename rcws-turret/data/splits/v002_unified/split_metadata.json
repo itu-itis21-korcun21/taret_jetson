@@ -1,0 +1,21 @@
+{
+  "version": "002_unified",
+  "total_records": 16906,
+  "total_groups": 1279,
+  "per_split_counts": {
+    "train": 13577,
+    "val": 2644,
+    "test": 685
+  },
+  "per_split_class_counts": {
+    "train": {
+      "0": 13684
+    },
+    "val": {
+      "0": 2458
+    },
+    "test": {
+      "0": 414
+    }
+  }
+}

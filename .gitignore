@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
+config.json
+secrets.json
+*.key
+*.pem
+
+# ML / datasets / heavy outputs
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.mp4
+*.avi
+*.mov
+*.zip
+*.tar
+*.tar.gz
+
+# IDE
+.vscode/
+.idea/
